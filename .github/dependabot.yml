@@ -1,41 +1,74 @@
+# Dependabot version updates.
+# Minor/patch bumps are grouped into one PR per ecosystem+directory per week;
+# major bumps arrive as individual PRs so they can be tested on their own.
+# Security updates are not affected by these groups and open separately.
 version: 2
 updates:
-  - package-ecosystem: 'npm'
-    directory: '/'
+  - package-ecosystem: "github-actions"
+    directory: "/"
     schedule:
-      interval: 'weekly'
-      day: 'monday'
+      interval: "weekly"
+      day: "monday"
     open-pull-requests-limit: 10
-    reviewers:
-      - 'joshualitt'
-    cooldown:
-      semver-major-days: 14
-      semver-minor-days: 14
-      semver-patch-days: 14
+    commit-message:
+      prefix: "chore(deps)"
     groups:
-      npm-dependencies:
-        patterns:
-          - '*'
+      github-actions-minor-patch:
         update-types:
-          - 'minor'
-          - 'patch'
+          - "minor"
+          - "patch"
 
-  - package-ecosystem: 'github-actions'
-    directory: '/'
+  - package-ecosystem: "npm"
+    directories:
+      - "/"
+      - "/tools/caretaker-agent/cloudrun/egress-service"
+      - "/tools/caretaker-agent/cloudrun/ingestion-service"
     schedule:
-      interval: 'weekly'
-      day: 'monday'
+      interval: "weekly"
+      day: "monday"
     open-pull-requests-limit: 10
-    reviewers:
-      - 'joshualitt'
-    cooldown:
-      semver-major-days: 14
-      semver-minor-days: 14
-      semver-patch-days: 14
+    commit-message:
+      prefix: "chore(deps)"
     groups:
-      actions-dependencies:
-        patterns:
-          - '*'
+      npm-minor-patch:
         update-types:
-          - 'minor'
-          - 'patch'
+          - "minor"
+          - "patch"
+
+  - package-ecosystem: "pip"
+    directories:
+      - "/tools/caretaker-agent/cloudrun/pr-generator"
+      - "/tools/caretaker-agent/cloudrun/triage-worker"
+      - "/tools/caretaker-agent/evals/triage"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      pip-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
+
+  - package-ecosystem: "docker"
+    directories:
+      - "/"
+      - "/.gcp"
+      - "/tools/caretaker-agent"
+      - "/tools/caretaker-agent/cloudrun/egress-service"
+      - "/tools/caretaker-agent/cloudrun/ingestion-service"
+      - "/tools/caretaker-agent/cloudrun/pr-generator"
+      - "/tools/caretaker-agent/cloudrun/triage-worker"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      docker-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
