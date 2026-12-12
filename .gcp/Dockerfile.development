@@ -1,5 +1,5 @@
 # --- STAGE 1: Base Runtime ---
-FROM docker.io/library/node:20-slim AS base
+FROM docker.io/library/node:26-slim AS base
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
   python3 \
