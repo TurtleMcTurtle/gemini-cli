@@ -2,7 +2,7 @@
 # This container runs the manager script (workflow/worker.py) which orchestrates
 # the code generation and evaluation in-process using google-antigravity and Firestore synchronization.
 
-FROM python:3.11-slim
+FROM python:3.13-slim
 
 # 1. Install system utilities (git is required for repository operations)
 RUN apt-get update && apt-get install -y --no-install-recommends \
