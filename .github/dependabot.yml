@@ -34,6 +34,10 @@ updates:
         update-types:
           - "minor"
           - "patch"
+    ignore:
+      # Keep Node typings on 24.x (no Node 25+)
+      - dependency-name: "@types/node"
+        versions: [">=25"]
 
   - package-ecosystem: "pip"
     directories:
@@ -72,3 +76,9 @@ updates:
         update-types:
           - "minor"
           - "patch"
+    ignore:
+      # Keep the Node image on 24.x (no Node 25+)
+      - dependency-name: "node"
+        versions: [">=25"]
+      - dependency-name: "library/node"
+        versions: [">=25"]
