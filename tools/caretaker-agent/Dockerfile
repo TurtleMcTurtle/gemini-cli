@@ -6,7 +6,7 @@
 # 2. Access both /cloudrun/triage-worker and /evals inside the root build context.
 # ==============================================================================
 
-FROM python:3.13-slim
+FROM python:3.15-slim
 WORKDIR /app
 ENV PYTHONUNBUFFERED=1
 
